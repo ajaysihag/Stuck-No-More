@@ -1,0 +1,41 @@
+// StuckNoMore - SQLite for MVP simplicity
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id                 String   @id @default(cuid())
+  email              String?
+  status             String   // final_year | graduate
+  degree             String
+  branch             String
+  learningNow        String   // comma-separated
+  learningSinceMonths Int
+  hoursPerWeek       Int
+  hasProjects        Boolean  @default(false)
+  projectLinks       String?
+  biggestConfusion   String
+  hardestThingNow    String
+  createdAt          DateTime @default(now())
+  reports            Report[]
+}
+
+model Report {
+  id                 String   @id @default(cuid())
+  userId             String
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  state              String   // classification
+  verdict            String   // continue | narrow_focus | switch
+  honestFeedback     String
+  stopDoing          String  // JSON array
+  doNext             String  // JSON array
+  actionPlan         String  // JSON
+  checkpointStatement String
+  isPaid             Boolean  @default(false)
+  createdAt          DateTime @default(now())
+}
